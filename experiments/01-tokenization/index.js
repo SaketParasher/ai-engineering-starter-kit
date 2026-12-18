@@ -1,25 +1,16 @@
 import { getEncoding } from "js-tiktoken";
+import {
+  analyzeText,
+  compareTokenizers,
+  inspectTokens,
+} from "./src/token-analyzer.js";
 
 const o200kTokenizer = getEncoding("o200k_base");
 const cl100kTokenizer = getEncoding("cl100k_base");
-
-function analyzeText(text = "") {
-  const characterCount = text.length;
-  const wordCount = text.trim() ? text.trim().split(/\s+/).length : 0;
-  const tokenIds = o200kTokenizer.encode(text);
-  const tokenCount = tokenIds.length;
-  const decodedText = o200kTokenizer.decode(tokenIds);
-
-  return {
-    originalText: text,
-    characterCount,
-    wordCount,
-    tokenCount: tokenCount,
-    tokenIds: tokenIds,
-    decodedText: decodedText,
-    isValid: text === decodedText,
-  };
-}
+const tokenizers = {
+  o200k_base: o200kTokenizer,
+  cl100k_base: cl100kTokenizer,
+};
 
 const inputs = [
   "Hello",
@@ -35,8 +26,11 @@ const inputs = [
   "const sum = (a, b) => a + b;",
 ];
 
-const mappedInputs = inputs.map((input) => analyzeText(input));
-console.table(mappedInputs, [
+const analysisResults = inputs.map((input) =>
+  analyzeText(input, o200kTokenizer),
+);
+console.log("\n--- Text Analysis ---\n");
+console.table(analysisResults, [
   "originalText",
   "characterCount",
   "wordCount",
@@ -45,13 +39,8 @@ console.table(mappedInputs, [
 ]);
 
 const sampleText = "I am learning JavaScript";
-const encodedTokenIds = analyzeText(sampleText).tokenIds;
-const tokenDetails = encodedTokenIds.map((tokenId) => {
-  return {
-    tokenId,
-    decodedToken: o200kTokenizer.decode([tokenId]),
-  };
-});
+const tokenDetails = inspectTokens(sampleText, o200kTokenizer);
+console.log("\n--- Individual Token Inspection ---\n");
 console.table(tokenDetails);
 
 const comparisonInputs = [
@@ -62,12 +51,9 @@ const comparisonInputs = [
   "🚀❤️",
 ];
 
-const tokenizerComparison = comparisonInputs.map((input) => {
-  return {
-    input,
-    o200k_base: o200kTokenizer.encode(input).length,
-    cl100k_base: cl100kTokenizer.encode(input).length,
-  };
-});
+const tokenizerComparison = comparisonInputs.map((input) =>
+  compareTokenizers(input, tokenizers),
+);
 
+console.log("\n--- Tokenizer Comparison ---\n");
 console.table(tokenizerComparison);
