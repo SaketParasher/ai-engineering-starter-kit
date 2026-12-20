@@ -30,3 +30,9 @@ dependencies and setup instructions.
 
 Never commit API keys or sensitive credentials.
 Use environment variables for configuration.
+
+## Experiments
+
+| No. | Experiment                                     | Topics                                                         |
+| --- | ---------------------------------------------- | -------------------------------------------------------------- |
+| 01  | [Tokenization](./experiments/01-tokenization/) | Tokens, token IDs, encoding, decoding and tokenizer comparison |
