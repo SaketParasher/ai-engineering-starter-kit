@@ -1,6 +1,6 @@
 function validateText(text) {
   if (typeof text !== "string") {
-    throw new TypeError("text must be non empty string!");
+    throw new TypeError("Text must be a string");
   }
 }
 
@@ -16,16 +16,16 @@ function validateTokenizer(tokenizer) {
 function validateTokenizerCollection(tokenizers) {
   if (
     tokenizers == null ||
-    tokenizers instanceof Array ||
+    Array.isArray(tokenizers) ||
     typeof tokenizers !== "object"
   ) {
-    throw new Error("tokenizers must be an object with, tokenizer as value");
+    throw new TypeError("Tokenizers must be an object.");
   }
   if (!Object.values(tokenizers).length) {
     throw new Error("At Least 1 Tokenizer is Required!");
   }
 
-  if (Object.keys(tokenizers).includes("input")) {
+  if (Object.hasOwn(tokenizers, "input")) {
     throw new Error("Tokenizers object can't contain input as key!");
   }
 }
