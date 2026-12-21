@@ -4,6 +4,7 @@ import { createGroqClient } from "./config/groq.client.js";
 
 import { formatResponse } from "./utils/format-response.js";
 import { validateEnvironment } from "./config/env.js";
+import { getErrorMessage } from "./utils/get-error-message.js";
 
 try {
   const executionMode = process.argv[2] ?? "sdk";
@@ -25,6 +26,6 @@ try {
 
   formatResponse(response);
 } catch (error) {
-  console.error(error.message);
+  console.error(getErrorMessage(error));
   process.exitCode = 1;
 }
