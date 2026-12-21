@@ -1,0 +1,20 @@
+{
+  "name": "02-llm-api-integration",
+  "version": "1.0.0",
+  "description": "Learn how to integrate the Groq REST API using native Fetch in Node.js.",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "start": "node --env-file=.env index.js"
+  },
+  "keywords": [
+    "ai-engineering",
+    "groq",
+    "llm",
+    "rest-api",
+    "nodejs"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}
