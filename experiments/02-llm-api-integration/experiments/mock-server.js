@@ -1,97 +1,119 @@
+// Usage: node experiments/mock-server.js [status] [failure|recovery|timeout] [delayMs]
+// Restart the server before each scenario to reset the request counter.
 import http from "node:http";
 
-let requestNumber = 0;
-let previousRequestTime = null;
+const HOST = "127.0.0.1";
+const PORT = 4000;
+const CHAT_PATH = "/openai/v1/chat/completions";
+const errors = {
+  401: { message: "Invalid mock credentials.", type: "authentication_error" },
+  429: { message: "Mock rate limit exceeded.", type: "rate_limit_error" },
+  500: { message: "Temporary mock server failure.", type: "server_error" },
+};
 
-const server = http.createServer();
-const statusCode = Number(process.argv[2] ?? 500);
-const recoveryMode = process.argv[3] === "recovery";
-const delay = Number(process.argv[4] ?? 0);
+const [status = "500", mode = "failure", delayArg, ...extra] =
+  process.argv.slice(2);
+const delayMs = Number(delayArg ?? (mode === "timeout" ? 2000 : 0));
 
-if (![401, 429, 500].includes(statusCode)) {
-  throw new Error("Status code must be 401 or 429 or 500");
+if (
+  extra.length ||
+  !Object.hasOwn(errors, status) ||
+  !["failure", "recovery", "timeout"].includes(mode)
+) {
+  console.error(
+    "Usage: node experiments/mock-server.js [401|429|500] [failure|recovery|timeout] [delayMs]",
+  );
+  process.exit(1);
 }
 
-server.on("request", (req, res) => {
-  const method = req.method.toLowerCase();
-  const url = req.url;
-  let elapsedTime = 0;
+if (
+  !Number.isInteger(delayMs) ||
+  delayMs < 0 ||
+  delayMs > 2_147_483_647 ||
+  delayArg?.trim() === "" ||
+  (mode === "timeout" && delayMs === 0)
+) {
+  console.error(
+    "Use a non-negative integer delay in ms. Timeout mode requires a positive delay.",
+  );
+  process.exit(1);
+}
 
-  const now = Date.now();
-  const date = new Date(now);
-  console.log(method, url);
+function sendJson(res, statusCode, body) {
+  res.writeHead(statusCode, { "Content-Type": "application/json" });
+  res.end(JSON.stringify(body));
+}
 
-  if (method === "get" && url === "/") {
-    res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(
-      JSON.stringify({
-        message: "Success",
-      }),
-    );
+function sendCompletion(res, number) {
+  sendJson(res, 200, {
+    id: `mock-completion-${number}`,
+    object: "chat.completion",
+    model: "dummy-model",
+    choices: [
+      {
+        index: 0,
+        message: {
+          role: "assistant",
+          content: "Mock response generated successfully.",
+        },
+        finish_reason: "stop",
+      },
+    ],
+  });
+}
+
+// State belongs to this server process and is shared across client runs.
+let requestCount = 0;
+let previousArrival;
+
+const server = http.createServer((req, res) => {
+  req.resume(); // Drain the request body. This lab only simulates HTTP responses.
+  if (req.method === "GET" && req.url === "/") {
+    return sendJson(res, 200, { message: "Success" });
+  }
+  if (req.method !== "POST" || req.url !== CHAT_PATH) {
+    return sendJson(res, 404, { error: { message: "Route not found" } });
   }
 
-  if (method === "post" && url === "/openai/v1/chat/completions") {
-    console.log(`RequestNumber: ${++requestNumber}`);
-    console.log(
-      `Request TimeStamp : ${date.getHours()}:${String(date.getMinutes()).padStart(2, "0")}:${String(date.getSeconds()).padStart(2, "0")}:${date.getMilliseconds()}`,
-    );
-    if (previousRequestTime) {
-      elapsedTime = now - previousRequestTime;
-      console.log(`Elapsed : ${elapsedTime} ms`);
-    }
-    previousRequestTime = now;
-    if (recoveryMode && requestNumber === 3) {
-      res.writeHead(200, { "Content-Type": "application/json" });
-      return res.end(
-        JSON.stringify({
-          id: "mock-completion-001",
-          object: "chat.completion",
-          model: "dummy-model",
-          choices: [
-            {
-              index: 0,
-              message: {
-                role: "assistant",
-                content: "Mock response generated successfully.",
-              },
-              finish_reason: "stop",
-            },
-          ],
-        }),
-      );
-    }
-  } else if (method !== "post" || url !== "/openai/v1/chat/completions") {
-    res.writeHead(404, { "Content-Type": "application/json" });
-    return res.end(
-      JSON.stringify({
-        error: {
-          message: "Route not found",
-        },
-      }),
-    );
+  const number = ++requestCount;
+  const now = performance.now();
+  const gap =
+    previousArrival === undefined
+      ? "N/A"
+      : `${(now - previousArrival).toFixed(2)} ms`;
+  previousArrival = now;
+
+  // Recovery models a temporary outage. All requests after the first two succeed.
+  const recovered = mode === "recovery" && number >= 3;
+  const code = recovered ? 200 : Number(status);
+  console.log(
+    `#${number} ${new Date().toISOString()} | gap: ${gap} | planned HTTP ${code}`,
+  );
+
+  if (recovered) return sendCompletion(res, number);
+
+  function sendFailure() {
+    if (res.destroyed || res.writableEnded) return;
+    sendJson(res, code, { error: errors[status] });
   }
 
-  setTimeout(() => {
-    if (res.destroyed || res.writableEnded) {
-      return;
-    }
-
-    res.writeHead(statusCode, { "Content-Type": "application/json" });
-
-    res.end(
-      JSON.stringify({
-        error: {
-          message: "Temporary server failure",
-          type: "server_error",
-          code: "mock_server_error",
-        },
-      }),
-    );
-  }, delay);
+  // Delay both headers and body so the client can time out before any response.
+  if (delayMs === 0) return sendFailure();
+  const timer = setTimeout(sendFailure, delayMs);
+  res.once("close", () => {
+    clearTimeout(timer);
+    if (!res.writableEnded)
+      console.log(`#${number} client disconnected before response`);
+  });
 });
 
-server.listen(4000, "127.0.0.1", () => {
+server.on("error", (error) => {
+  console.error(`Mock server failed: ${error.message}`);
+  process.exitCode = 1;
+});
+
+server.listen(PORT, HOST, () => {
   console.log(
-    `mock server is listening on port 4000 with fail status ${statusCode} & recovery mode : ${recoveryMode}`,
+    `Listening at http://${HOST}:${PORT} | mode: ${mode} | error: ${status} | delay: ${delayMs} ms`,
   );
 });
