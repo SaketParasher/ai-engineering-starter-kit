@@ -1,134 +1,114 @@
-# 02 — LLM API Integration
+# Lab 03 — Groq SDK, retries and testing in Node.js
 
-## Lab 02 — Groq REST API Integration
+How can one SDK call produce three HTTP requests? Run the local experiment below to count attempts, watch a server recover and see why a 500 ms timeout can take nearly three seconds to report.
 
-Learn how to integrate a Large Language Model (LLM) into a Node.js application using the Groq REST API and the native Fetch API.
+This lab builds on [Lab 02 — REST with native Fetch](https://github.com/SaketParasher/ai-engineering-starter-kit/tree/lab-02-groq-rest-api/experiments/02-llm-api-integration). Both implementations use Groq and send the same prompt. The SDK handles request serialization, authentication headers and HTTP error classification.
 
-This experiment demonstrates how to send a prompt to an LLM, receive an AI-generated response and inspect token usage.
+## Start here
 
-## Learning Objectives
-
-- Understand LLM API integration
-- Configure environment variables
-- Authenticate API requests using Bearer tokens
-- Construct chat completion requests
-- Handle asynchronous API calls
-- Extract assistant responses
-- Understand token usage
-- Handle basic API errors
-
-## Prerequisites
-
-- Node.js 24 LTS (recommended)
-- npm
-- A GroqCloud account
-- A Groq API key
-
-## Technologies Used
-
-- JavaScript
-- Node.js
-- Native Fetch API
-- Groq REST API
-
-No external npm dependencies are required.
-
-## Setup
-
-### 1. Navigate to the experiment directory
+Use Node.js 24 and npm. From the repository root, run the following commands in Git Bash or a compatible shell.
 
 ```bash
 cd experiments/02-llm-api-integration
+npm ci
+npm test
 ```
 
-### 2. Create a Groq API key
+The lockfile pins `groq-sdk` to 1.6.0. After installation, the unit tests and local HTTP experiments run without an API key, an environment file or a live inference request. Run all subsequent commands from this directory.
 
-Visit the [Groq Console](https://console.groq.com/keys)
-and generate an API key.
+## 1. Test the application logic
 
-### 3. Configure environment variables
+The 38 tests use `node:test` and strict assertions. Run any file independently.
 
-Create a local environment file using the provided example.
+| Command | Tests | What it checks |
+| --- | ---: | --- |
+| `node --test tests/validate-prompt.test.js` | 11 | Valid text, whitespace and invalid types |
+| `node --test tests/groq-sdk.service.test.js` | 7 | Payload, call count, prompt preservation and error identity |
+| `node --test tests/get-error-message.test.js` | 20 | SDK errors, native errors and unexpected thrown values |
+
+The SDK service accepts a client argument. Tests supply a small object with a tracked `chat.completions.create` function. This lets them verify that an invalid prompt triggers zero calls. The payload test temporarily sets `GROQ_MODEL` and restores the original environment afterward.
+
+These tests cover service behavior. The next experiment exercises the real SDK over HTTP.
+
+## 2. Observe retries on localhost
+
+Open two terminals in this directory. Start the server in terminal 1.
 
 ```bash
-cp .env.example .env
+node experiments/mock-server.js 500
 ```
 
-Update the configuration with your API key.
+Run the client once in terminal 2.
 
-```env
-GROQ_API_KEY=your_groq_api_key_here
+```bash
+node experiments/retry-experiment.js 2
+```
+
+The client calls the SDK once. The server should log three POST requests because each HTTP 500 is eligible for retry and the client allows two retries. The client reports the final error after exhausting those retries.
+
+### Try all seven scenarios
+
+Stop the server with Ctrl+C and restart it before each row. The counter belongs to the server process and persists across client runs. Use the same commands above, replacing their arguments with the values in the table.
+
+| Scenario | Server arguments | Client arguments | Requests | Expected client result |
+| --- | --- | --- | ---: | --- |
+| A. No retries | `500` | `0` | 1 | InternalServerError |
+| B. Retries exhausted | `500` | `2` | 3 | InternalServerError |
+| C. Invalid credentials | `401` | `2` | 1 | AuthenticationError |
+| D. Rate limit | `429` | `2` | 3 | RateLimitError |
+| E. Recovery | `500 recovery` | `2` | 3 | Mock response generated successfully. |
+| F. Client times out | `500 timeout 2000` | `2 500` | 3 | APIConnectionTimeoutError |
+| G. Client waits longer | `500 timeout 2000` | `0 3000` | 1 | InternalServerError |
+
+The server accepts a failure status, mode and delay in milliseconds. Recovery mode succeeds from request three onward. Timeout mode delays the response by 2,000 ms by default. The client accepts a retry count and a per-attempt timeout in milliseconds. Defaults are two retries and 3,000 ms.
+
+The client exits with code 1 on failure, including the deliberately simulated failures. Only E should exit with code 0 in this table.
+
+### Interpret the results
+
+- **B and C** show why a retry count is an upper limit. Changing the delay cannot fix invalid credentials.
+- **E** shows that the caller can receive a successful response even when two HTTP attempts failed.
+- **F and G** use the same server delay. In F, each attempt times out before receiving headers, so the HTTP status is unavailable. In G, the server has time to return HTTP 500. This checks that the server really sends a delayed response.
+- **Timing** varies. One run of F took 2,792.15 ms. Three 500 ms attempt timeouts account for about 1,500 ms. Retry waits and overhead account for the rest. The server logs gaps between arrivals, which also include time spent waiting for earlier attempts. These gaps are not exact SDK backoff delays.
+
+The server listens on `127.0.0.1:4000`. It clears pending timers when clients disconnect. If the port is busy, stop the previous mock server. Check the running server with `curl -i http://127.0.0.1:4000/`.
+
+## 3. Compare live SDK and REST calls
+
+These commands send prompts to Groq and may consume your account quota. Create a [Groq API key](https://console.groq.com/keys). If you already have a local `.env`, keep it and check its values. Otherwise, copy the example once.
+
+```bash
+cp -n .env.example .env
+```
+
+Set your key locally. Keep it out of Git, screenshots and client-side code.
+
+```dotenv
+GROQ_API_KEY=your_key_here
 GROQ_MODEL=openai/gpt-oss-20b
 GROQ_API_ORIGIN=https://api.groq.com
 ```
 
-Never commit your actual API key to version control.
+Choose a model available to your account. The shared validator requires all three settings. The REST service uses the configured origin, while the SDK client uses its default endpoint.
 
-### 4. Run the application
+| Command | Behavior |
+| --- | --- |
+| `npm start` or `npm run start:sdk` | SDK with a 30-second timeout and automatic retries disabled |
+| `npm run start:rest` | Native Fetch with manual HTTP handling |
+| `npm start -- invalid` | Rejects the mode before sending a request |
 
-```bash
-npm start
-```
+Both modes ask “Explain JavaScript closures in three short sentences.” Compare the assistant text, finish reason and token usage. In one pair of runs, both inputs used 80 tokens. REST reported 266 output tokens and the SDK reported 198. Generated text varies, so this comparison cannot establish a cost advantage.
 
-## API Endpoint
+## Code map
 
-```text
-POST https://api.groq.com/openai/v1/chat/completions
-```
+- [index.js](index.js) selects the mode and handles failures.
+- [Environment validation](config/env.js) runs before [SDK client creation](config/groq.client.js).
+- [REST service](services/groq-rest.service.js) and [SDK service](services/groq-sdk.service.js) share [prompt validation](utils/validate-prompt.js).
+- [Response formatter](utils/format-response.js) displays text completions. [Error messages](utils/get-error-message.js) map SDK exceptions to readable CLI output.
+- [Mock server](experiments/mock-server.js) and [retry client](experiments/retry-experiment.js) reproduce the HTTP scenarios.
 
-## Example Prompt
-
-```text
-What are closures in JavaScript?
-```
-
-## Example Output
-
-```text
---- AI Response ---
-
-Model : openai/gpt-oss-20b
-
-Assistant:
-A closure is the pairing of a function with the lexical
-environment that was in scope when that function was created.
-
-...
-
-Finish Reason : stop
-
------ Token Usages -------
-Input Token: 78
-Output Tokens: 1630
-Total Tokens: 1708
-```
-
-Generated responses and token usage may vary between requests.
-
-## Implementation Overview
-
-| Function              | Responsibility                                  |
-| --------------------- | ----------------------------------------------- |
-| validateEnvironment() | Validate required environment variables         |
-| generateResponse()    | Validate the prompt and execute the API request |
-| formatResponse()      | Validate and display the API response           |
-
-## Error Handling
-
-This experiment includes basic handling for:
-
-- Missing environment variables
-- Invalid prompts
-- Unsuccessful HTTP responses
-- Invalid response structures
-- Empty assistant responses
+The REST example assumes JSON responses. Its errors follow the native JavaScript error path. The SDK-specific mappings apply to SDK errors. Neither the CLI nor the unit suite evaluates the factual quality of generated answers.
 
 ## References
 
-- [Groq Documentation](https://console.groq.com/docs)
-- [Groq API Reference](https://console.groq.com/docs/api-reference)
-- [Groq Quickstart](https://console.groq.com/docs/quickstart)
-
-## Milestone
-
-Git tag: `lab-02-groq-rest-api`
+[Groq Node.js SDK](https://github.com/groq/groq-typescript) · [Groq API reference](https://console.groq.com/docs/api-reference) · [Node.js test runner](https://nodejs.org/docs/latest-v24.x/api/test.html)
