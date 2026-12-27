@@ -6,7 +6,9 @@ import { generateResponse as generateRestResponse } from "./services/groq-rest.s
 import { generateResponse as generateSdkResponse } from "./services/groq-sdk.service.js";
 
 import { normalizeGroqResponse } from "./normalizers/groq.normalizer.js";
+
 import { getErrorMessage } from "./utils/get-error-message.js";
+import { formatResponse } from "./utils/format-response.js";
 
 try {
   const executionMode = process.argv[2] ?? "sdk";
@@ -24,8 +26,8 @@ try {
   // Initialize the SDK client only when SDK mode is selected.
   const groqClient = executionMode === "sdk" ? createGroqClient() : null;
 
-  // Measure the service call without including client initialization,
-  // response normalization or console formatting.
+  // Exclude client initialization, normalization and formatting
+  // from the measured LLM request duration.
   const requestStartTime = performance.now();
 
   const rawResponse =
@@ -35,7 +37,7 @@ try {
 
   const latencyMs = performance.now() - requestStartTime;
 
-  // Use the model identifier returned by the provider.
+  // Look up pricing using the model returned by the provider.
   const pricing = getModelPricing(rawResponse?.model);
 
   const normalizedResponse = normalizeGroqResponse(rawResponse, {
@@ -43,10 +45,9 @@ try {
     pricing,
   });
 
-  console.dir(normalizedResponse, {
-    depth: null,
-    colors: true,
-  });
+  const formattedResponse = formatResponse(normalizedResponse);
+
+  console.log(formattedResponse);
 } catch (error) {
   console.error(getErrorMessage(error));
   process.exitCode = 1;
