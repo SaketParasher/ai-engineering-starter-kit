@@ -17,3 +17,6 @@ coverage/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Generated model comparison results
+experiments/02-llm-api-integration/experiments/model-comparison/results.json
