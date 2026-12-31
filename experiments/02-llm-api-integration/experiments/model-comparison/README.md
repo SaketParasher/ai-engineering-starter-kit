@@ -31,12 +31,14 @@ Model availability may change. Confirm access to the configured models before ru
 
 ## 3. Files
 
-| File                     | Responsibility                                                    |
-| ------------------------ | ----------------------------------------------------------------- |
-| [config.js](config.js)   | Model identifiers, evaluation prompts and benchmark configuration |
-| [run.js](run.js)         | Warm-up, sequential inference requests and result collection      |
-| [analyze.js](analyze.js) | Statistical analysis and terminal reports                         |
-| `results.json`           | Locally generated benchmark results                               |
+| File                                     | Responsibility                                                         |
+| ---------------------------------------- | ---------------------------------------------------------------------- |
+| [config.js](config.js)                   | Model identifiers, evaluation prompts and benchmark configuration      |
+| [run.js](run.js)                         | Warm-up, sequential inference requests and result collection           |
+| [analyze.js](analyze.js)                 | Statistical analysis and terminal reports                              |
+| `results.json`                           | Locally generated benchmark results                                    |
+| [analyze-quality.js](analyze-quality.js) | Calculates rubric-based quality scores from published review decisions |
+| [samples/](samples/)                     | Sanitized historical benchmark and quality evaluation datasets         |
 
 The generated `results.json` file is excluded from Git.
 
@@ -52,6 +54,28 @@ npm ci
 Configure your local `.env` file using the [LLM integration setup instructions](../../README.md).
 
 Run all commands below from the `02-llm-api-integration` directory.
+
+### Explore the published benchmark without an API key
+
+A sanitized historical dataset containing all 36 measured responses is available in the [samples directory](samples/).
+
+You can analyze the recorded results without configuring a Groq API key or consuming inference credits.
+
+From the `02-llm-api-integration` directory, run:
+
+```bash
+node experiments/model-comparison/analyze.js --sample
+```
+
+Calculate the published response quality scores:
+
+```bash
+node experiments/model-comparison/analyze-quality.js
+```
+
+The sample includes the original generated responses, recorded performance metrics, estimated costs and reconstructed rubric-based scoring decisions.
+
+See the [offline dataset documentation](samples/README.md) for provenance, sanitization details and evaluation limitations.
 
 ## 5. Evaluation dataset
 
@@ -426,7 +450,30 @@ Document any subjective judgments and apply the same scoring rules to both model
 
 Generated code should be reviewed before execution. Functional verification should use controlled tests.
 
-The analysis script currently calculates performance and cost statistics. Quality evaluation is a separate review activity.
+### Reproduce the recorded quality scores
+
+The original benchmark responses were reviewed using an AI-assisted scoring rubric.
+
+The published evaluation records were reconstructed from the original responses and documented scoring deductions.
+
+Run:
+
+```bash
+node experiments/model-comparison/analyze-quality.js
+```
+
+| Model        | Recorded quality score |
+| ------------ | ---------------------: |
+| GPT-OSS 20B  |                 92.04% |
+| GPT-OSS 120B |                 95.28% |
+
+The script reproduces the scoring arithmetic using stored evaluation decisions.
+
+Readers can independently inspect the responses, review the scoring criteria and modify the evaluation records to explore alternative judgments.
+
+Generated JavaScript functions were reviewed statically during the original evaluation.
+
+[Explore the complete evaluation dataset](samples/README.md)
 
 ## 17. Experiment limitations
 
