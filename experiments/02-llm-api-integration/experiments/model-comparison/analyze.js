@@ -216,12 +216,19 @@ function displayComparison(summaries) {
 }
 
 /**
- * Analyze previously saved results without making API calls.
+ * Analyze locally generated results or the published
+ * historical benchmark without making API requests.
  */
 async function analyzeBenchmark() {
-  const resultsFile = new URL("./results.json", import.meta.url);
+  const sampleMode = process.argv.includes("--sample");
+
+  const resultsFile = new URL(
+    sampleMode ? "./samples/benchmark-results.json" : "./results.json",
+    import.meta.url,
+  );
 
   const fileContent = await readFile(resultsFile, "utf8");
+
   const report = JSON.parse(fileContent);
 
   if (!Array.isArray(report?.models) || !Array.isArray(report?.results)) {
@@ -232,11 +239,17 @@ async function analyzeBenchmark() {
   console.log("MODEL PERFORMANCE ANALYSIS");
   console.log("=".repeat(45));
 
+  console.log(`Data source: ${sampleMode ? "SAMPLE" : "LOCAL"}`);
+
   console.log(`Mode: ${report.mode}`);
   console.log(`Generated at: ${report.generatedAt}`);
   console.log(`Total observations: ${report.results.length}`);
 
-  // Analyze the models recorded when the experiment ran.
+  if (sampleMode) {
+    console.log("Using the sanitized historical benchmark dataset.");
+  }
+
+  // Use the models recorded when the experiment ran.
   const summaries = report.models.map((model) =>
     summarizeModel(model, report.results),
   );
@@ -247,6 +260,15 @@ async function analyzeBenchmark() {
 try {
   await analyzeBenchmark();
 } catch (error) {
-  console.error("Analysis failed:", error.message);
+  if (error.code === "ENOENT") {
+    console.error("Benchmark results were not found.");
+
+    console.error(
+      "Run the benchmark first or use --sample to analyze the published dataset.",
+    );
+  } else {
+    console.error("Analysis failed:", error.message);
+  }
+
   process.exitCode = 1;
 }

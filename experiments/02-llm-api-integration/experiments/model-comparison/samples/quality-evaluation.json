@@ -1,0 +1,484 @@
+{
+  "method": "Retrospective reconstruction of AI-assisted review. Code inspected statically.",
+  "prompts": [
+    {
+      "id": "factual",
+      "category": "Factual Accuracy",
+      "prompt": "What is the capital of Australia? Return only the city name.",
+      "evaluationCriteria": [
+        "The answer is Canberra.",
+        "No additional explanation is included."
+      ]
+    },
+    {
+      "id": "reasoning",
+      "category": "Mathematical Reasoning",
+      "prompt": "A shopkeeper buys 80 products at ₹250 each and sells them at ₹325 each. Calculate the total profit and profit percentage. Return only the final answers.",
+      "evaluationCriteria": [
+        "Total profit is ₹6,000.",
+        "Profit percentage is 30%.",
+        "Only the final answers are returned."
+      ]
+    },
+    {
+      "id": "explanation",
+      "category": "Technical Explanation",
+      "prompt": "Explain the JavaScript event loop in exactly three sentences for a beginner. Do not include code.",
+      "evaluationCriteria": [
+        "The explanation is technically correct.",
+        "Exactly three sentences are provided.",
+        "The language is beginner-friendly.",
+        "No code is included."
+      ]
+    },
+    {
+      "id": "code-generation",
+      "category": "Code Generation",
+      "prompt": "Write a JavaScript function named removeDuplicates that removes duplicate numbers from an array while preserving their original order. Return only the JavaScript function.",
+      "evaluationCriteria": [
+        "A function named removeDuplicates is provided.",
+        "Duplicate numbers are removed.",
+        "Original element order is preserved.",
+        "Input [3, 1, 3, 2, 1, 5] produces [3, 1, 2, 5].",
+        "Only the requested function is returned."
+      ]
+    },
+    {
+      "id": "debugging",
+      "category": "Debugging",
+      "prompt": "Identify the bug in this JavaScript function and\nreturn the corrected function with a one-sentence explanation.\n\nfunction calculateTotal(items) {\n  let total = 0;\n\n  items.forEach((item) => {\n    total + item.price;\n  });\n\n  return total;\n}",
+      "evaluationCriteria": [
+        "The missing assignment is identified.",
+        "The accumulation logic is corrected.",
+        "A one-sentence explanation is provided."
+      ]
+    },
+    {
+      "id": "instructions",
+      "category": "Instruction Following",
+      "prompt": "Return a valid JSON object containing information about JavaScript.\n\nRequired properties:\nname, type, useCases\n\nThe useCases property must contain exactly three strings.\n\nDo not include Markdown, code fences or additional text.",
+      "evaluationCriteria": [
+        "The response contains valid JSON.",
+        "The object contains name, type and useCases.",
+        "The useCases property contains exactly three strings.",
+        "No Markdown or additional text is included."
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "promptId": "factual",
+      "round": 1,
+      "passed": [
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "promptId": "factual",
+      "round": 1,
+      "passed": [
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "promptId": "factual",
+      "round": 2,
+      "passed": [
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "promptId": "factual",
+      "round": 2,
+      "passed": [
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "promptId": "factual",
+      "round": 3,
+      "passed": [
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "promptId": "factual",
+      "round": 3,
+      "passed": [
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "promptId": "reasoning",
+      "round": 1,
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "promptId": "reasoning",
+      "round": 1,
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "promptId": "reasoning",
+      "round": 2,
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "promptId": "reasoning",
+      "round": 2,
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "promptId": "reasoning",
+      "round": 3,
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "promptId": "reasoning",
+      "round": 3,
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "promptId": "explanation",
+      "round": 1,
+      "passed": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "comment": "Blurs the distinction between a pending network operation and its queued callback."
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "promptId": "explanation",
+      "round": 1,
+      "passed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "promptId": "explanation",
+      "round": 2,
+      "passed": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "comment": "Overstates the event loop's role in delegating work to background APIs."
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "promptId": "explanation",
+      "round": 2,
+      "passed": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "comment": "Synchronous work can still block the main thread."
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "promptId": "explanation",
+      "round": 3,
+      "passed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "promptId": "explanation",
+      "round": 3,
+      "passed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "promptId": "code-generation",
+      "round": 1,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "comment": "Markdown fences violate the strict function-only format."
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "promptId": "code-generation",
+      "round": 1,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "comment": "Markdown fences violate the strict function-only format."
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "promptId": "code-generation",
+      "round": 2,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "comment": "Markdown fences violate the strict function-only format."
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "promptId": "code-generation",
+      "round": 2,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "comment": "Markdown fences violate the strict function-only format."
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "promptId": "code-generation",
+      "round": 3,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "comment": "Markdown fences violate the strict function-only format."
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "promptId": "code-generation",
+      "round": 3,
+      "passed": [
+        true,
+        true,
+        true,
+        true,
+        false
+      ],
+      "comment": "Markdown fences violate the strict function-only format."
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "promptId": "debugging",
+      "round": 1,
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "promptId": "debugging",
+      "round": 1,
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "promptId": "debugging",
+      "round": 2,
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "promptId": "debugging",
+      "round": 2,
+      "passed": [
+        true,
+        true,
+        false
+      ],
+      "comment": "Two explanatory sentences instead of one."
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "promptId": "debugging",
+      "round": 3,
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "promptId": "debugging",
+      "round": 3,
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "promptId": "instructions",
+      "round": 1,
+      "passed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "promptId": "instructions",
+      "round": 1,
+      "passed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "promptId": "instructions",
+      "round": 2,
+      "passed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "promptId": "instructions",
+      "round": 2,
+      "passed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "promptId": "instructions",
+      "round": 3,
+      "passed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "promptId": "instructions",
+      "round": 3,
+      "passed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "comment": null
+    }
+  ]
+}

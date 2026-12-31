@@ -1,0 +1,1355 @@
+{
+  "generatedAt": "2026-12-28",
+  "mode": "FULL",
+  "config": {
+    "repetitions": 3,
+    "warmupRequestsPerModel": 1,
+    "requestDelayMs": 7000,
+    "maxCompletionTokens": 512
+  },
+  "models": [
+    {
+      "id": "openai/gpt-oss-20b",
+      "name": "GPT-OSS 20B"
+    },
+    {
+      "id": "openai/gpt-oss-120b",
+      "name": "GPT-OSS 120B"
+    }
+  ],
+  "results": [
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "modelName": "GPT-OSS 20B",
+      "promptId": "factual",
+      "category": "Factual Accuracy",
+      "round": 1,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "role": "assistant",
+        "content": "Canberra",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 84,
+          "outputTokens": 56,
+          "reasoningTokens": 45,
+          "totalTokens": 140
+        },
+        "performance": {
+          "queueTimeMs": 276.11,
+          "promptTimeMs": 4,
+          "completionTimeMs": 62.89,
+          "totalTimeMs": 66.89,
+          "providerTimeWithQueueMs": 343,
+          "tokensPerSecond": 890.48,
+          "latencyMs": 474.06
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.00001428,
+          "outputCost": 0.00002016,
+          "totalCost": 0.00003444
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "modelName": "GPT-OSS 120B",
+      "promptId": "factual",
+      "category": "Factual Accuracy",
+      "round": 1,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "role": "assistant",
+        "content": "Canberra",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 84,
+          "outputTokens": 49,
+          "reasoningTokens": 38,
+          "totalTokens": 133
+        },
+        "performance": {
+          "queueTimeMs": 163.73,
+          "promptTimeMs": 2.45,
+          "completionTimeMs": 59.86,
+          "totalTimeMs": 62.31,
+          "providerTimeWithQueueMs": 226.04,
+          "tokensPerSecond": 818.54,
+          "latencyMs": 461.92
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000027720000000000002,
+          "outputCost": 0.00003479,
+          "totalCost": 0.00006251
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "modelName": "GPT-OSS 120B",
+      "promptId": "factual",
+      "category": "Factual Accuracy",
+      "round": 2,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "role": "assistant",
+        "content": "Canberra",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 84,
+          "outputTokens": 49,
+          "reasoningTokens": 38,
+          "totalTokens": 133
+        },
+        "performance": {
+          "queueTimeMs": 157.66,
+          "promptTimeMs": 1.63,
+          "completionTimeMs": 57.2,
+          "totalTimeMs": 58.83,
+          "providerTimeWithQueueMs": 216.49,
+          "tokensPerSecond": 856.65,
+          "latencyMs": 461
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000027720000000000002,
+          "outputCost": 0.00003479,
+          "totalCost": 0.00006251
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "modelName": "GPT-OSS 20B",
+      "promptId": "factual",
+      "category": "Factual Accuracy",
+      "round": 2,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "role": "assistant",
+        "content": "Canberra",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 84,
+          "outputTokens": 71,
+          "reasoningTokens": 60,
+          "totalTokens": 155
+        },
+        "performance": {
+          "queueTimeMs": 46.32,
+          "promptTimeMs": 5.44,
+          "completionTimeMs": 73.56,
+          "totalTimeMs": 79,
+          "providerTimeWithQueueMs": 125.32,
+          "tokensPerSecond": 965.22,
+          "latencyMs": 214
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.00001428,
+          "outputCost": 0.00002556,
+          "totalCost": 0.00003984
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "modelName": "GPT-OSS 20B",
+      "promptId": "factual",
+      "category": "Factual Accuracy",
+      "round": 3,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "role": "assistant",
+        "content": "Canberra",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 84,
+          "outputTokens": 49,
+          "reasoningTokens": 38,
+          "totalTokens": 133
+        },
+        "performance": {
+          "queueTimeMs": 250.33,
+          "promptTimeMs": 3.95,
+          "completionTimeMs": 49.85,
+          "totalTimeMs": 53.8,
+          "providerTimeWithQueueMs": 304.13,
+          "tokensPerSecond": 982.87,
+          "latencyMs": 420.39
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.00001428,
+          "outputCost": 0.00001764,
+          "totalCost": 0.00003192
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "modelName": "GPT-OSS 120B",
+      "promptId": "factual",
+      "category": "Factual Accuracy",
+      "round": 3,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "role": "assistant",
+        "content": "Canberra",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 84,
+          "outputTokens": 50,
+          "reasoningTokens": 39,
+          "totalTokens": 134
+        },
+        "performance": {
+          "queueTimeMs": 51.51,
+          "promptTimeMs": 1.6,
+          "completionTimeMs": 54.68,
+          "totalTimeMs": 56.27,
+          "providerTimeWithQueueMs": 107.78,
+          "tokensPerSecond": 914.49,
+          "latencyMs": 184.57
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000027720000000000002,
+          "outputCost": 0.0000355,
+          "totalCost": 0.00006322000000000001
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "modelName": "GPT-OSS 120B",
+      "promptId": "reasoning",
+      "category": "Mathematical Reasoning",
+      "round": 1,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "role": "assistant",
+        "content": "₹6000, 30%",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 104,
+          "outputTokens": 173,
+          "reasoningTokens": 157,
+          "totalTokens": 277
+        },
+        "performance": {
+          "queueTimeMs": 157.97,
+          "promptTimeMs": 1.98,
+          "completionTimeMs": 223.06,
+          "totalTimeMs": 225.04,
+          "providerTimeWithQueueMs": 383,
+          "tokensPerSecond": 775.59,
+          "latencyMs": 553.79
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000034320000000000003,
+          "outputCost": 0.00012283,
+          "totalCost": 0.00015715
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "modelName": "GPT-OSS 20B",
+      "promptId": "reasoning",
+      "category": "Mathematical Reasoning",
+      "round": 1,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "role": "assistant",
+        "content": "₹6000, 30%",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 104,
+          "outputTokens": 146,
+          "reasoningTokens": 130,
+          "totalTokens": 250
+        },
+        "performance": {
+          "queueTimeMs": 301.87,
+          "promptTimeMs": 4.97,
+          "completionTimeMs": 147.93,
+          "totalTimeMs": 152.9,
+          "providerTimeWithQueueMs": 454.77,
+          "tokensPerSecond": 986.94,
+          "latencyMs": 675.27
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.00001768,
+          "outputCost": 0.00005256,
+          "totalCost": 0.00007024
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "modelName": "GPT-OSS 20B",
+      "promptId": "reasoning",
+      "category": "Mathematical Reasoning",
+      "round": 2,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "role": "assistant",
+        "content": "₹6000, 30%",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 104,
+          "outputTokens": 189,
+          "reasoningTokens": 173,
+          "totalTokens": 293
+        },
+        "performance": {
+          "queueTimeMs": 56.41,
+          "promptTimeMs": 15.86,
+          "completionTimeMs": 193.13,
+          "totalTimeMs": 208.99,
+          "providerTimeWithQueueMs": 265.39,
+          "tokensPerSecond": 978.61,
+          "latencyMs": 422.53
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.00001768,
+          "outputCost": 0.00006803999999999999,
+          "totalCost": 0.00008571999999999999
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "modelName": "GPT-OSS 120B",
+      "promptId": "reasoning",
+      "category": "Mathematical Reasoning",
+      "round": 2,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "role": "assistant",
+        "content": "Total profit: ₹6000  \nProfit percentage: 30%",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 104,
+          "outputTokens": 166,
+          "reasoningTokens": 144,
+          "totalTokens": 270
+        },
+        "performance": {
+          "queueTimeMs": 158.67,
+          "promptTimeMs": 2.16,
+          "completionTimeMs": 214.67,
+          "totalTimeMs": 216.82,
+          "providerTimeWithQueueMs": 375.49,
+          "tokensPerSecond": 773.29,
+          "latencyMs": 606.16
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000034320000000000003,
+          "outputCost": 0.00011786,
+          "totalCost": 0.00015218
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "modelName": "GPT-OSS 120B",
+      "promptId": "reasoning",
+      "category": "Mathematical Reasoning",
+      "round": 3,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "role": "assistant",
+        "content": "₹6000, 30%",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 104,
+          "outputTokens": 178,
+          "reasoningTokens": 162,
+          "totalTokens": 282
+        },
+        "performance": {
+          "queueTimeMs": 284.88,
+          "promptTimeMs": 2.12,
+          "completionTimeMs": 229.58,
+          "totalTimeMs": 231.7,
+          "providerTimeWithQueueMs": 516.58,
+          "tokensPerSecond": 775.32,
+          "latencyMs": 672.28
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000034320000000000003,
+          "outputCost": 0.00012638,
+          "totalCost": 0.0001607
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "modelName": "GPT-OSS 20B",
+      "promptId": "reasoning",
+      "category": "Mathematical Reasoning",
+      "round": 3,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "role": "assistant",
+        "content": "₹6,000, 30%",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 104,
+          "outputTokens": 176,
+          "reasoningTokens": 159,
+          "totalTokens": 280
+        },
+        "performance": {
+          "queueTimeMs": 302.18,
+          "promptTimeMs": 5.04,
+          "completionTimeMs": 178.98,
+          "totalTimeMs": 184.02,
+          "providerTimeWithQueueMs": 486.2,
+          "tokensPerSecond": 983.34,
+          "latencyMs": 679.02
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.00001768,
+          "outputCost": 0.00006336,
+          "totalCost": 0.00008104
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "modelName": "GPT-OSS 20B",
+      "promptId": "explanation",
+      "category": "Technical Explanation",
+      "round": 1,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "role": "assistant",
+        "content": "JavaScript runs in a single thread, meaning it can do one thing at a time. When something asynchronous happens, like waiting for a network response, JavaScript puts the task in a queue called the event queue while the main thread keeps working. When the main thread finishes its current work, the event loop takes the first task from the queue and runs it, ensuring that asynchronous events are handled one by one.",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 90,
+          "outputTokens": 300,
+          "reasoningTokens": 209,
+          "totalTokens": 390
+        },
+        "performance": {
+          "queueTimeMs": 319.94,
+          "promptTimeMs": 4.29,
+          "completionTimeMs": 315.93,
+          "totalTimeMs": 320.21,
+          "providerTimeWithQueueMs": 640.15,
+          "tokensPerSecond": 949.59,
+          "latencyMs": 883.28
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.0000153,
+          "outputCost": 0.000108,
+          "totalCost": 0.0001233
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "modelName": "GPT-OSS 120B",
+      "promptId": "explanation",
+      "category": "Technical Explanation",
+      "round": 1,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "role": "assistant",
+        "content": "JavaScript runs on a single thread, so it can only do one piece of code at a time, but it can still handle many things happening at once thanks to the event loop. The event loop continuously watches a queue of tasks—such as user clicks, timers, or network responses—and when the main thread is idle it pulls the next task from the queue and runs its callback. This mechanism lets asynchronous actions be processed in the background without freezing the rest of the program.",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 90,
+          "outputTokens": 261,
+          "reasoningTokens": 157,
+          "totalTokens": 351
+        },
+        "performance": {
+          "queueTimeMs": 276.81,
+          "promptTimeMs": 1.86,
+          "completionTimeMs": 376.58,
+          "totalTimeMs": 378.43,
+          "providerTimeWithQueueMs": 655.24,
+          "tokensPerSecond": 693.09,
+          "latencyMs": 869.51
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000029700000000000004,
+          "outputCost": 0.00018531,
+          "totalCost": 0.00021501000000000002
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "modelName": "GPT-OSS 120B",
+      "promptId": "explanation",
+      "category": "Technical Explanation",
+      "round": 2,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "role": "assistant",
+        "content": "The JavaScript event loop is a mechanism that continuously checks a queue of tasks (like user clicks or network responses) and runs them one after another after the currently executing code finishes. Because JavaScript can do only one thing at a time, the loop ensures that long‑running operations don’t block the page by handing them off to background APIs and only processing their results later. This way, the program stays responsive while still handling asynchronous events in the order they become ready.",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 90,
+          "outputTokens": 139,
+          "reasoningTokens": 36,
+          "totalTokens": 229
+        },
+        "performance": {
+          "queueTimeMs": 48.78,
+          "promptTimeMs": 1.9,
+          "completionTimeMs": 188.3,
+          "totalTimeMs": 190.21,
+          "providerTimeWithQueueMs": 238.99,
+          "tokensPerSecond": 738.18,
+          "latencyMs": 364.21
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000029700000000000004,
+          "outputCost": 0.00009868999999999999,
+          "totalCost": 0.00012838999999999998
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "modelName": "GPT-OSS 20B",
+      "promptId": "explanation",
+      "category": "Technical Explanation",
+      "round": 2,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "role": "assistant",
+        "content": "In JavaScript, the event loop is a mechanism that manages the execution order of asynchronous operations. It maintains a queue of tasks and uses a single thread that pulls these tasks from the queue and runs them one at a time, keeping the application responsive. When an async operation finishes, its callback is added to the queue, and the event loop will execute it after the current function and any pending microtasks, so the main thread never gets blocked.",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 90,
+          "outputTokens": 336,
+          "reasoningTokens": 238,
+          "totalTokens": 426
+        },
+        "performance": {
+          "queueTimeMs": 254.14,
+          "promptTimeMs": 4.27,
+          "completionTimeMs": 357.17,
+          "totalTimeMs": 361.44,
+          "providerTimeWithQueueMs": 615.57,
+          "tokensPerSecond": 940.74,
+          "latencyMs": 779.05
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.0000153,
+          "outputCost": 0.00012096,
+          "totalCost": 0.00013626
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "modelName": "GPT-OSS 20B",
+      "promptId": "explanation",
+      "category": "Technical Explanation",
+      "round": 3,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "role": "assistant",
+        "content": "The JavaScript event loop is a mechanism that lets a single‑threaded program handle many tasks without blocking by using a queue of callbacks. When the main execution stack is empty, the event loop takes the next callback from the queue and pushes it onto the stack to run. This way, long‑running tasks like network requests or timers don’t freeze the UI, because the event loop keeps the program responsive.",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 90,
+          "outputTokens": 405,
+          "reasoningTokens": 314,
+          "totalTokens": 495
+        },
+        "performance": {
+          "queueTimeMs": 277.75,
+          "promptTimeMs": 4.26,
+          "completionTimeMs": 421.12,
+          "totalTimeMs": 425.39,
+          "providerTimeWithQueueMs": 703.14,
+          "tokensPerSecond": 961.71,
+          "latencyMs": 820.1
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.0000153,
+          "outputCost": 0.0001458,
+          "totalCost": 0.00016109999999999999
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "modelName": "GPT-OSS 120B",
+      "promptId": "explanation",
+      "category": "Technical Explanation",
+      "round": 3,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "role": "assistant",
+        "content": "The event loop is a mechanism that lets JavaScript keep working on many things even though it can only run one piece of code at a time. It continuously watches a queue of pending tasks and, after the current code finishes, it takes the next task from the queue and executes it. This is why actions like button clicks, network responses, and timers can happen while your program appears to run smoothly.",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 90,
+          "outputTokens": 329,
+          "reasoningTokens": 240,
+          "totalTokens": 419
+        },
+        "performance": {
+          "queueTimeMs": 290.8,
+          "promptTimeMs": 2.33,
+          "completionTimeMs": 514.68,
+          "totalTimeMs": 517,
+          "providerTimeWithQueueMs": 807.8,
+          "tokensPerSecond": 639.24,
+          "latencyMs": 917.64
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000029700000000000004,
+          "outputCost": 0.00023358999999999996,
+          "totalCost": 0.00026328999999999995
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "modelName": "GPT-OSS 120B",
+      "promptId": "code-generation",
+      "category": "Code Generation",
+      "round": 1,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "role": "assistant",
+        "content": "```javascript\nfunction removeDuplicates(arr) {\n  const seen = new Set();\n  return arr.filter(num => {\n    if (seen.has(num)) return false;\n    seen.add(num);\n    return true;\n  });\n}\n```",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 99,
+          "outputTokens": 190,
+          "reasoningTokens": 135,
+          "totalTokens": 289
+        },
+        "performance": {
+          "queueTimeMs": 275.82,
+          "promptTimeMs": 1.85,
+          "completionTimeMs": 214.96,
+          "totalTimeMs": 216.81,
+          "providerTimeWithQueueMs": 492.64,
+          "tokensPerSecond": 883.86,
+          "latencyMs": 624.02
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000032670000000000004,
+          "outputCost": 0.0001349,
+          "totalCost": 0.00016757
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "modelName": "GPT-OSS 20B",
+      "promptId": "code-generation",
+      "category": "Code Generation",
+      "round": 1,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "role": "assistant",
+        "content": "```javascript\nfunction removeDuplicates(arr) {\n  const seen = new Set();\n  return arr.filter(num => {\n    if (seen.has(num)) return false;\n    seen.add(num);\n    return true;\n  });\n}\n```",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 99,
+          "outputTokens": 168,
+          "reasoningTokens": 113,
+          "totalTokens": 267
+        },
+        "performance": {
+          "queueTimeMs": 333.91,
+          "promptTimeMs": 14.05,
+          "completionTimeMs": 194.13,
+          "totalTimeMs": 208.17,
+          "providerTimeWithQueueMs": 542.09,
+          "tokensPerSecond": 865.42,
+          "latencyMs": 723.23
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000016830000000000003,
+          "outputCost": 0.00006048,
+          "totalCost": 0.00007731
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "modelName": "GPT-OSS 20B",
+      "promptId": "code-generation",
+      "category": "Code Generation",
+      "round": 2,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "role": "assistant",
+        "content": "```javascript\nfunction removeDuplicates(arr) {\n  const seen = new Set();\n  const result = [];\n  for (const num of arr) {\n    if (!seen.has(num)) {\n      seen.add(num);\n      result.push(num);\n    }\n  }\n  return result;\n}\n```",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 99,
+          "outputTokens": 195,
+          "reasoningTokens": 128,
+          "totalTokens": 294
+        },
+        "performance": {
+          "queueTimeMs": 272.13,
+          "promptTimeMs": 4.78,
+          "completionTimeMs": 201.68,
+          "totalTimeMs": 206.46,
+          "providerTimeWithQueueMs": 478.59,
+          "tokensPerSecond": 966.9,
+          "latencyMs": 677.53
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000016830000000000003,
+          "outputCost": 0.0000702,
+          "totalCost": 0.00008703
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "modelName": "GPT-OSS 120B",
+      "promptId": "code-generation",
+      "category": "Code Generation",
+      "round": 2,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "role": "assistant",
+        "content": "```javascript\nfunction removeDuplicates(arr) {\n  const seen = new Set();\n  return arr.filter(item => {\n    if (seen.has(item)) return false;\n    seen.add(item);\n    return true;\n  });\n}\n```",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 99,
+          "outputTokens": 174,
+          "reasoningTokens": 119,
+          "totalTokens": 273
+        },
+        "performance": {
+          "queueTimeMs": 52.86,
+          "promptTimeMs": 1.88,
+          "completionTimeMs": 216.79,
+          "totalTimeMs": 218.67,
+          "providerTimeWithQueueMs": 271.53,
+          "tokensPerSecond": 802.62,
+          "latencyMs": 503.46
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000032670000000000004,
+          "outputCost": 0.00012354,
+          "totalCost": 0.00015621
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "modelName": "GPT-OSS 120B",
+      "promptId": "code-generation",
+      "category": "Code Generation",
+      "round": 3,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "role": "assistant",
+        "content": "```javascript\nfunction removeDuplicates(arr) {\n    const seen = new Set();\n    return arr.filter(num => {\n        if (seen.has(num)) return false;\n        seen.add(num);\n        return true;\n    });\n}\n```",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 99,
+          "outputTokens": 180,
+          "reasoningTokens": 125,
+          "totalTokens": 279
+        },
+        "performance": {
+          "queueTimeMs": 156.24,
+          "promptTimeMs": 2.25,
+          "completionTimeMs": 214.12,
+          "totalTimeMs": 216.37,
+          "providerTimeWithQueueMs": 372.61,
+          "tokensPerSecond": 840.65,
+          "latencyMs": 922.44
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000032670000000000004,
+          "outputCost": 0.0001278,
+          "totalCost": 0.00016047
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "modelName": "GPT-OSS 20B",
+      "promptId": "code-generation",
+      "category": "Code Generation",
+      "round": 3,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "role": "assistant",
+        "content": "```javascript\nfunction removeDuplicates(arr) {\n    const seen = new Set();\n    const result = [];\n    for (const num of arr) {\n        if (!seen.has(num)) {\n            seen.add(num);\n            result.push(num);\n        }\n    }\n    return result;\n}\n```",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 99,
+          "outputTokens": 130,
+          "reasoningTokens": 63,
+          "totalTokens": 229
+        },
+        "performance": {
+          "queueTimeMs": 186.3,
+          "promptTimeMs": 61.69,
+          "completionTimeMs": 140.2,
+          "totalTimeMs": 201.88,
+          "providerTimeWithQueueMs": 388.18,
+          "tokensPerSecond": 927.28,
+          "latencyMs": 663.35
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000016830000000000003,
+          "outputCost": 0.0000468,
+          "totalCost": 0.00006363
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "modelName": "GPT-OSS 20B",
+      "promptId": "debugging",
+      "category": "Debugging",
+      "round": 1,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "role": "assistant",
+        "content": "```javascript\nfunction calculateTotal(items) {\n  let total = 0;\n\n  items.forEach(item => {\n    total += item.price;   // add the price to total\n  });\n\n  return total;\n}\n```\nThe bug was that `total + item.price;` performed the addition but never stored the result back into `total`; using `total += item.price;` correctly updates the total.",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 127,
+          "outputTokens": 248,
+          "reasoningTokens": 156,
+          "totalTokens": 375
+        },
+        "performance": {
+          "queueTimeMs": 47.78,
+          "promptTimeMs": 7.16,
+          "completionTimeMs": 259.24,
+          "totalTimeMs": 266.4,
+          "providerTimeWithQueueMs": 314.18,
+          "tokensPerSecond": 956.63,
+          "latencyMs": 508.26
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000021589999999999998,
+          "outputCost": 0.00008928,
+          "totalCost": 0.00011087
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "modelName": "GPT-OSS 120B",
+      "promptId": "debugging",
+      "category": "Debugging",
+      "round": 1,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "role": "assistant",
+        "content": "**Corrected function**\n\n```javascript\nfunction calculateTotal(items) {\n  let total = 0;\n\n  items.forEach(item => {\n    total += item.price;   // add each item's price to the accumulator\n  });\n\n  return total;\n}\n```\n\n*Explanation:* The original code used `total + item.price` which computes a value but never updates `total`; using `total += item.price` correctly accumulates the prices.",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 127,
+          "outputTokens": 153,
+          "reasoningTokens": 55,
+          "totalTokens": 280
+        },
+        "performance": {
+          "queueTimeMs": 305.3,
+          "promptTimeMs": 2.79,
+          "completionTimeMs": 206.6,
+          "totalTimeMs": 209.38,
+          "providerTimeWithQueueMs": 514.68,
+          "tokensPerSecond": 740.57,
+          "latencyMs": 625.08
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000041910000000000004,
+          "outputCost": 0.00010863,
+          "totalCost": 0.00015054
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "modelName": "GPT-OSS 120B",
+      "promptId": "debugging",
+      "category": "Debugging",
+      "round": 2,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "role": "assistant",
+        "content": "**Corrected function**\n\n```javascript\nfunction calculateTotal(items) {\n  let total = 0;\n\n  items.forEach(item => {\n    total += item.price;   // use += to accumulate the price\n  });\n\n  return total;\n}\n```\n\n**Explanation:** The original code used `total + item.price` which does not modify `total`; replacing it with `total += item.price` correctly accumulates the sum of all item prices.",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 127,
+          "outputTokens": 157,
+          "reasoningTokens": 57,
+          "totalTokens": 284
+        },
+        "performance": {
+          "queueTimeMs": 46.35,
+          "promptTimeMs": 2.89,
+          "completionTimeMs": 193.06,
+          "totalTimeMs": 195.95,
+          "providerTimeWithQueueMs": 242.3,
+          "tokensPerSecond": 813.22,
+          "latencyMs": 470.11
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000041910000000000004,
+          "outputCost": 0.00011147,
+          "totalCost": 0.00015338
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "modelName": "GPT-OSS 20B",
+      "promptId": "debugging",
+      "category": "Debugging",
+      "round": 2,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "role": "assistant",
+        "content": "**Bug**: The total is never updated because `total + item.price` is computed but not stored.  \n**Fix**:\n\n```js\nfunction calculateTotal(items) {\n  let total = 0;\n\n  items.forEach((item) => {\n    total += item.price;   // correctly updates the running total\n  });\n\n  return total;\n}\n```\nThis ensures each item's price is added to `total`.",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 127,
+          "outputTokens": 236,
+          "reasoningTokens": 141,
+          "totalTokens": 363
+        },
+        "performance": {
+          "queueTimeMs": 272.35,
+          "promptTimeMs": 6.27,
+          "completionTimeMs": 250.36,
+          "totalTimeMs": 256.63,
+          "providerTimeWithQueueMs": 528.98,
+          "tokensPerSecond": 942.65,
+          "latencyMs": 672.43
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000021589999999999998,
+          "outputCost": 0.00008496,
+          "totalCost": 0.00010655
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "modelName": "GPT-OSS 20B",
+      "promptId": "debugging",
+      "category": "Debugging",
+      "round": 3,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "role": "assistant",
+        "content": "```javascript\nfunction calculateTotal(items) {\n  let total = 0;\n\n  items.forEach((item) => {\n    total += item.price;   // correctly accumulate the price\n  });\n\n  return total;\n}\n```\n\nThe bug was that `total + item.price;` performed a no‑op addition instead of updating `total`; using `+=` correctly updates the running total.",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 127,
+          "outputTokens": 209,
+          "reasoningTokens": 120,
+          "totalTokens": 336
+        },
+        "performance": {
+          "queueTimeMs": 154.46,
+          "promptTimeMs": 7.8,
+          "completionTimeMs": 216.81,
+          "totalTimeMs": 224.61,
+          "providerTimeWithQueueMs": 379.07,
+          "tokensPerSecond": 963.98,
+          "latencyMs": 670.29
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000021589999999999998,
+          "outputCost": 0.00007523999999999999,
+          "totalCost": 0.00009682999999999999
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "modelName": "GPT-OSS 120B",
+      "promptId": "debugging",
+      "category": "Debugging",
+      "round": 3,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "role": "assistant",
+        "content": "**Corrected function**\n\n```javascript\nfunction calculateTotal(items) {\n  let total = 0;\n\n  items.forEach(item => {\n    total += item.price;   // assign the summed value back to total\n  });\n\n  return total;\n}\n```\n\n*Explanation:* The original code used `total + item.price` which computed the sum but never stored it, so `total` remained 0; changing it to `total += item.price` correctly updates the running total.",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 127,
+          "outputTokens": 151,
+          "reasoningTokens": 44,
+          "totalTokens": 278
+        },
+        "performance": {
+          "queueTimeMs": 318.88,
+          "promptTimeMs": 9.26,
+          "completionTimeMs": 199.2,
+          "totalTimeMs": 208.45,
+          "providerTimeWithQueueMs": 527.34,
+          "tokensPerSecond": 758.05,
+          "latencyMs": 868.94
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.000041910000000000004,
+          "outputCost": 0.00010721,
+          "totalCost": 0.00014912
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "modelName": "GPT-OSS 120B",
+      "promptId": "instructions",
+      "category": "Instruction Following",
+      "round": 1,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "role": "assistant",
+        "content": "{\n  \"name\": \"JavaScript\",\n  \"type\": \"Programming language\",\n  \"useCases\": [\n    \"Web development\",\n    \"Server-side scripting\",\n    \"Mobile app development\"\n  ]\n}",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 113,
+          "outputTokens": 159,
+          "reasoningTokens": 107,
+          "totalTokens": 272
+        },
+        "performance": {
+          "queueTimeMs": 46.93,
+          "promptTimeMs": 2.54,
+          "completionTimeMs": 200.84,
+          "totalTimeMs": 203.38,
+          "providerTimeWithQueueMs": 250.31,
+          "tokensPerSecond": 791.69,
+          "latencyMs": 361.15
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.00003729,
+          "outputCost": 0.00011289,
+          "totalCost": 0.00015018
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "modelName": "GPT-OSS 20B",
+      "promptId": "instructions",
+      "category": "Instruction Following",
+      "round": 1,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "role": "assistant",
+        "content": "{\"name\":\"JavaScript\",\"type\":\"Programming Language\",\"useCases\":[\"Web development\",\"Server-side development (Node.js)\",\"Desktop and mobile app development\"]}",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 113,
+          "outputTokens": 269,
+          "reasoningTokens": 228,
+          "totalTokens": 382
+        },
+        "performance": {
+          "queueTimeMs": 156.5,
+          "promptTimeMs": 5.5,
+          "completionTimeMs": 281.31,
+          "totalTimeMs": 286.81,
+          "providerTimeWithQueueMs": 443.31,
+          "tokensPerSecond": 956.23,
+          "latencyMs": 680.1
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.00001921,
+          "outputCost": 0.00009684,
+          "totalCost": 0.00011605
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "modelName": "GPT-OSS 20B",
+      "promptId": "instructions",
+      "category": "Instruction Following",
+      "round": 2,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "role": "assistant",
+        "content": "{\"name\":\"JavaScript\",\"type\":\"Programming language\",\"useCases\":[\"Web development\",\"Server-side scripting\",\"Desktop application development\"]}",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 113,
+          "outputTokens": 236,
+          "reasoningTokens": 201,
+          "totalTokens": 349
+        },
+        "performance": {
+          "queueTimeMs": 317.81,
+          "promptTimeMs": 5.57,
+          "completionTimeMs": 241.33,
+          "totalTimeMs": 246.91,
+          "providerTimeWithQueueMs": 564.72,
+          "tokensPerSecond": 977.91,
+          "latencyMs": 872.18
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.00001921,
+          "outputCost": 0.00008496,
+          "totalCost": 0.00010417
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "modelName": "GPT-OSS 120B",
+      "promptId": "instructions",
+      "category": "Instruction Following",
+      "round": 2,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "role": "assistant",
+        "content": "{\n  \"name\": \"JavaScript\",\n  \"type\": \"Programming Language\",\n  \"useCases\": [\n    \"Web development\",\n    \"Server-side scripting\",\n    \"Mobile app development\"\n  ]\n}",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 113,
+          "outputTokens": 176,
+          "reasoningTokens": 124,
+          "totalTokens": 289
+        },
+        "performance": {
+          "queueTimeMs": 52.17,
+          "promptTimeMs": 2.25,
+          "completionTimeMs": 220.04,
+          "totalTimeMs": 222.29,
+          "providerTimeWithQueueMs": 274.46,
+          "tokensPerSecond": 799.85,
+          "latencyMs": 458.67
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.00003729,
+          "outputCost": 0.00012496,
+          "totalCost": 0.00016225
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-120b",
+      "modelName": "GPT-OSS 120B",
+      "promptId": "instructions",
+      "category": "Instruction Following",
+      "round": 3,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "role": "assistant",
+        "content": "{\"name\":\"JavaScript\",\"type\":\"Programming Language\",\"useCases\":[\"Web Development\",\"Server-side scripting\",\"Mobile app development\"]}",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 113,
+          "outputTokens": 187,
+          "reasoningTokens": 152,
+          "totalTokens": 300
+        },
+        "performance": {
+          "queueTimeMs": 288.41,
+          "promptTimeMs": 2.9,
+          "completionTimeMs": 269.5,
+          "totalTimeMs": 272.4,
+          "providerTimeWithQueueMs": 560.81,
+          "tokensPerSecond": 693.89,
+          "latencyMs": 671.5
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.00003729,
+          "outputCost": 0.00013277,
+          "totalCost": 0.00017005999999999998
+        }
+      },
+      "error": null
+    },
+    {
+      "modelId": "openai/gpt-oss-20b",
+      "modelName": "GPT-OSS 20B",
+      "promptId": "instructions",
+      "category": "Instruction Following",
+      "round": 3,
+      "success": true,
+      "response": {
+        "provider": "groq",
+        "model": "openai/gpt-oss-20b",
+        "role": "assistant",
+        "content": "{\"name\":\"JavaScript\",\"type\":\"Programming Language\",\"useCases\":[\"Web Development\",\"Server-side Development\",\"Mobile App Development\"]}",
+        "finishReason": "stop",
+        "usage": {
+          "inputTokens": 113,
+          "outputTokens": 110,
+          "reasoningTokens": 75,
+          "totalTokens": 223
+        },
+        "performance": {
+          "queueTimeMs": 156.42,
+          "promptTimeMs": 5.51,
+          "completionTimeMs": 114.26,
+          "totalTimeMs": 119.77,
+          "providerTimeWithQueueMs": 276.2,
+          "tokensPerSecond": 962.68,
+          "latencyMs": 465.22
+        },
+        "estimatedCost": {
+          "currency": "USD",
+          "inputCost": 0.00001921,
+          "outputCost": 0.0000396,
+          "totalCost": 0.00005881
+        }
+      },
+      "error": null
+    }
+  ],
+  "source": "Sanitized historical run. Warm-ups excluded."
+}
